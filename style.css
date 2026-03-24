@@ -1,0 +1,608 @@
+/* ═══════════════════════════════════════════════════════════════
+   PHClassifieds — Sleek Marketplace Skin
+   Design: Light, minimal, Apple Store-inspired browsing
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body.phc-enabled {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+/* Hide ecom card completely when extension is disabled */
+body:not(.phc-enabled) .ecom-card {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════
+   Grid System — Responsive, fluid columns
+   ═══════════════════════════════════════════ */
+body.phc-enabled shreddit-feed {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  margin-top: 24px !important;
+}
+
+body.phc-enabled shreddit-feed faceplate-batch {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  grid-column: 1 / -1 !important;
+}
+
+body.phc-enabled shreddit-feed>article,
+body.phc-enabled shreddit-feed>faceplate-tracker,
+body.phc-enabled shreddit-feed>shreddit-post,
+body.phc-enabled faceplate-batch>article,
+body.phc-enabled faceplate-batch>faceplate-tracker,
+body.phc-enabled faceplate-batch>shreddit-post {
+  grid-column: span 1 !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+/* Hide clutter and Reddit's loading spinner */
+body.phc-enabled shreddit-feed hr,
+body.phc-enabled shreddit-feed shreddit-post-skeleton,
+body.phc-enabled shreddit-feed faceplate-partial {
+  display: none !important;
+}
+
+/* Hide Reddit ads */
+body.phc-enabled shreddit-post[promoted],
+body.phc-enabled shreddit-post.promotedlink {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════
+   Post Container
+   ═══════════════════════════════════════════ */
+body.phc-enabled shreddit-post {
+  display: block !important;
+  position: relative !important;
+  z-index: 1 !important;
+  height: 365px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #e8e8e8 !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  overflow: hidden !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 0.25s ease, transform 0.25s ease !important;
+  width: 100% !important;
+}
+
+body.phc-enabled shreddit-post:hover {
+  border-color: #FF4500 !important;
+  z-index: 2 !important;
+}
+
+/* ═══════════════════════════════════════════
+   Custom Card Overlay
+   ═══════════════════════════════════════════ */
+.ecom-card {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  text-decoration: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  color: inherit !important;
+  background: #fff !important;
+  border-radius: 12px !important;
+  opacity: 1;
+}
+
+/* Hide native shreddit-post content beneath our card to prevent clicks poking through */
+body.phc-enabled shreddit-post>*:not(.ecom-card) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ═══════════════════════════════════════════
+   Image Container & Carousel
+   ═══════════════════════════════════════════ */
+.ecom-img-container {
+  width: 100%;
+  height: 250px;
+  position: relative;
+  background: #f8f8f8;
+  flex-shrink: 0;
+  border-bottom: 1px solid #f0f0f0;
+  overflow: hidden;
+}
+
+.ecom-img-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+.ecom-carousel {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Firefox */
+  -webkit-overflow-scrolling: touch;
+}
+
+.ecom-carousel::-webkit-scrollbar {
+  display: none;
+  /* Chrome */
+}
+
+.ecom-carousel a,
+.ecom-carousel .ecom-img-wrapper {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  text-decoration: none;
+  display: block;
+}
+
+.ecom-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ecom-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background: #fafafa;
+  color: #c4c4c4;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* Carousel Indicators */
+.ecom-indicators {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ecom-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+}
+
+.ecom-dot:first-child {
+  background: rgba(255, 255, 255, 1);
+}
+
+/* Flair Badge - Bright and Modern */
+.ecom-flair {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  z-index: 3;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: #333;
+  /* default */
+}
+
+.ecom-original-flair {
+  font-size: 9px;
+  color: #888;
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  font-weight: 500;
+}
+
+.ecom-flair--selling {
+  background: #10b981;
+}
+
+/* Emerald */
+.ecom-flair--buying {
+  background: #3b82f6;
+}
+
+/* Blue */
+.ecom-flair--trading {
+  background: #8b5cf6;
+}
+
+/* Violet */
+.ecom-flair--sold {
+  background: #6b7280;
+}
+
+/* Gray */
+.ecom-flair--hiring {
+  background: #06b6d4;
+}
+
+/* Cyan */
+.ecom-flair--for-hire {
+  background: #ec4899;
+}
+
+/* Pink */
+.ecom-flair--looking-for {
+  background: #f97316;
+}
+
+/* Orange */
+.ecom-flair--task {
+  background: #eab308;
+}
+
+/* Yellow */
+
+.ecom-condition {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.95);
+  color: #666;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ═══════════════════════════════════════════
+   Details Section
+   ═══════════════════════════════════════════ */
+.ecom-details {
+  padding: 8px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  background: #fff;
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ecom-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #111;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 6px 0;
+  height: 3.9em;
+  /* Exactly three lines */
+  word-break: break-word;
+}
+
+.ecom-card:hover .ecom-title {
+  color: #000;
+}
+
+.ecom-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid #f5f5f5;
+}
+
+.ecom-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.01em;
+}
+
+.ecom-price--offer {
+  font-size: 11px;
+  font-weight: 500;
+  color: #666;
+}
+
+.ecom-seller {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  font-size: 10px;
+  color: #999;
+}
+
+.ecom-seller-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.ecom-seller-name:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+
+
+.ecom-seller-avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #555;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.ecom-time {
+  font-size: 10px;
+  color: #bbb;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.ecom-card--asap {
+  border: 3px solid #ef4444 !important;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Nav arrows */
+.ecom-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  font-size: 14px;
+  color: #333;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.ecom-img-container:hover .ecom-nav {
+  opacity: 1;
+}
+
+.ecom-nav.left-nav {
+  left: 8px;
+}
+
+.ecom-nav.right-nav {
+  right: 8px;
+}
+
+.ecom-nav:hover {
+  background: #fff;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.ecom-nav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* ═══════════════════════════════════════════
+   Toggle Button
+   ═══════════════════════════════════════════ */
+.phc-toggle-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 999999;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.phc-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  background: #111;
+}
+
+.phc-toggle-btn:active {
+  transform: translateY(0);
+}
+
+/* ═══════════════════════════════════════════
+   Image Modal Lightbox
+   ═══════════════════════════════════════════ */
+#phc-image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.phc-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: zoom-out;
+}
+
+.phc-modal-img {
+  position: relative;
+  z-index: 2;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.phc-modal-content-text {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 40px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #1a1a1b;
+  word-break: break-word;
+}
+
+.phc-modal-content-text p {
+  margin: 0 0 16px 0;
+}
+
+.phc-modal-content-text ul,
+.phc-modal-content-text ol {
+  margin: 0 0 16px 20px;
+  padding: 0;
+}
+
+.phc-modal-content-text li {
+  margin-bottom: 4px;
+}
+
+.phc-modal-content-text h1,
+.phc-modal-content-text h2,
+.phc-modal-content-text h3 {
+  margin: 24px 0 12px 0;
+  color: #000;
+  font-weight: 700;
+}
+
+.phc-modal-content-text h1 {
+  font-size: 22px;
+}
+
+.phc-modal-content-text h2 {
+  font-size: 18px;
+}
+
+.phc-modal-content-text h3 {
+  font-size: 16px;
+}
+
+.phc-modal-content-text strong {
+  font-weight: 700;
+  color: #000;
+}
+
+.phc-modal-content-text blockquote {
+  margin: 0 0 16px 0;
+  padding: 0 0 0 16px;
+  border-left: 4px solid #eee;
+  color: #666;
+  font-style: italic;
+}
+
+.phc-modal-content-text code {
+  background: #f3f3f3;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+}
+
+.phc-modal-content-text pre {
+  background: #f3f3f3;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.phc-modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.phc-modal-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}

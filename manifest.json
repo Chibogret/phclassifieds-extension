@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "phclassifieds UI Enhancer",
+  "version": "2.0",
+  "description": "Transforms r/phclassifieds into a sleek, marketplace-style browsing experience.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.reddit.com/r/phclassifieds/",
+        "*://*.reddit.com/r/phclassifieds/best/",
+        "*://*.reddit.com/r/phclassifieds/hot/",
+        "*://*.reddit.com/r/phclassifieds/new/",
+        "*://*.reddit.com/r/phclassifieds/top/*",
+        "*://*.reddit.com/r/phclassifieds/rising/",
+        "*://www.reddit.com/r/phclassifieds/"
+      ],
+      "js": [
+        "marked.min.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}
